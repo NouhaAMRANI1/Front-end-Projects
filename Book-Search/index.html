@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>📚 Book Search</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="app">
+
+      <div class="header">
+        <h1>📚 Book Search</h1>
+        <p>Search millions of books from Open Library</p>
+      </div>
+
+      <div class="search-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search books, authors..."
+        />
+        <button id="search-btn">🔍 Search</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="results">🔍 Results</button>
+        <button class="tab" data-tab="favorites">⭐ Favorites</button>
+        <button class="tab" data-tab="wishlist">🔖 Wishlist</button>
+      </div>
+
+      <p class="status-msg" id="status-msg">Search for a book to get started!</p>
+
+      <div class="books-grid" id="books-grid"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

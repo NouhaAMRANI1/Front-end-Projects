@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #FF6B9D;
+      --yellow: #FFD93D;
+      --cyan:   #4ECDC4;
+      --purple: #A855F7;
+      --orange: #FF8C42;
+      --bg:     #0D0D0D;
+      --surface:#161616;
+      --text:   #F5F5F0;
+      --muted:  #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.18; pointer-events: none;
+    }
+    .blob-1 { width: 400px; height: 400px; background: var(--pink);   top: -100px; left: -100px; }
+    .blob-2 { width: 350px; height: 350px; background: var(--cyan);   bottom: -80px; right: -60px; }
+    .blob-3 { width: 300px; height: 300px; background: var(--yellow); top: 40%; left: 55%; }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: #1e1e1e; border: 1px solid #333;
+      border-radius: 999px; padding: 0.4rem 1rem;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-badge span { color: var(--cyan); }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 800; line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .highlight-pink   { color: var(--pink); }
+    .highlight-yellow { color: var(--yellow); }
+    .highlight-cyan   { color: var(--cyan); }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--pink); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 0.85rem 2rem; font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 0 0 var(--pink);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,107,157,0.4);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid #333; border-radius: 999px;
+      padding: 0.85rem 2rem; font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); background: rgba(78,205,196,0.08); }
+
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.8rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; margin-bottom: 1rem;
+    }
+    .section-line {
+      width: 50px; height: 4px; border-radius: 2px;
+      margin-bottom: 3rem;
+    }
+
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-avatar {
+      width: 280px; height: 280px; border-radius: 2rem;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem; position: relative;
+    }
+    .about-avatar::after {
+      content: '';
+      position: absolute; inset: -8px;
+      border-radius: 2.4rem;
+      border: 2px dashed #333;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;
+    }
+    .about-text strong { color: var(--text); }
+
+    .about-facts {
+      display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .fact { text-align: center; }
+    .fact-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .fact-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    #projects { background: var(--bg); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border-radius: 1.25rem;
+      border: 1px solid #222;
+      padding: 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+    .card-pink::before   { background: var(--pink); }
+    .card-cyan::before   { background: var(--cyan); }
+    .card-yellow::before { background: var(--yellow); }
+    .card-purple::before { background: var(--purple); }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #444;
+    }
+
+    .project-emoji { font-size: 2.2rem; margin-bottom: 1rem; }
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.75rem; padding: 0.3rem 0.75rem;
+      border-radius: 999px; background: #222; color: var(--muted);
+      border: 1px solid #333;
+    }
+
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-category { }
+    .skill-cat-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      margin-bottom: 1rem; color: var(--muted);
+      letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.8rem;
+    }
+    .skill-item {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .skill-name { font-size: 0.95rem; font-weight: 500; }
+    .skill-bar {
+      height: 6px; background: #222; border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; border-radius: 999px;
+      animation: fillBar 1.2s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes fillBar { from { width: 0; } }
+
+    #contact { background: var(--bg); }
+    .contact-wrapper {
+      background: var(--surface);
+      border-radius: 2rem; border: 1px solid #222;
+      padding: 3rem; max-width: 650px;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
+    input, textarea {
+      width: 100%; background: #111;
+      border: 1px solid #2a2a2a; border-radius: 0.75rem;
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; padding: 0.9rem 1.1rem;
+      transition: border-color 0.2s; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--pink); }
+    textarea { resize: vertical; min-height: 130px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .contact-links { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--cyan); }
+    .contact-link .icon { font-size: 1rem; }
+
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid #1a1a1a;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer span {
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    @media (max-width: 720px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-avatar { margin: 0 auto; }
+      .about-facts { justify-content: center; }
+      .form-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">YourName.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">👋 Available for work <span>· Open to opportunities</span></div>
+      <h1>
+        I build <span class="highlight-pink">beautiful</span><br/>
+        things for the <span class="highlight-yellow">web</span>
+      </h1>
+      <p class="hero-sub">
+        I'm a front-end developer who loves turning ideas into
+        colorful, interactive, and user-friendly experiences.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">See My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="about-avatar">🧑‍💻</div>
+        </div>
+        <div class="about-text">
+          <p class="section-label">Who I Am</p>
+          <h2 class="section-title">About <span class="highlight-pink">Me</span></h2>
+          <div class="section-line" style="background: var(--pink);"></div>
+          <p>
+            Hi! I'm <strong>Alice</strong>, a passionate front-end developer
+            based in <strong>Tetouan</strong>. I love building clean, creative,
+            and accessible web experiences.
+          </p>
+          <p>
+            I started coding because I wanted to make things that people actually
+            enjoy using. Every line of code I write, I keep the user in mind.
+          </p>
+          <p>
+            When I'm not coding, I enjoy <strong>music, design, and coffee ☕</strong>.
+          </p>
+          <div class="about-facts">
+            <div class="fact">
+              <div class="fact-num">5+</div>
+              <div class="fact-label">Projects Built</div>
+            </div>
+            <div class="fact">
+              <div class="fact-num">3</div>
+              <div class="fact-label">Months Learning</div>
+            </div>
+            <div class="fact">
+              <div class="fact-num">∞</div>
+              <div class="fact-label">Curiosity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">What I've Built</p>
+      <h2 class="section-title">My <span class="highlight-cyan">Projects</span></h2>
+      <div class="section-line" style="background: var(--cyan);"></div>
+      <div class="projects-grid">
+
+        <div class="project-card card-pink">
+          <div class="project-emoji">🌤️</div>
+          <div class="project-title">Weather App</div>
+          <p class="project-desc">Fetches real-time weather data from an API and displays it with a clean, dynamic interface that changes based on conditions.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">API</span>
+          </div>
+        </div>
+
+        <div class="project-card card-cyan">
+          <div class="project-emoji">✅</div>
+          <div class="project-title">To-Do List</div>
+          <p class="project-desc">A task manager that saves your tasks to localStorage so they persist between sessions. Add, complete, and delete with ease.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="project-card card-yellow">
+          <div class="project-emoji">🧠</div>
+          <div class="project-title">Quiz App</div>
+          <p class="project-desc">An interactive multiple-choice quiz with score tracking, question shuffling, and a results summary at the end.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="project-card card-purple">
+          <div class="project-emoji">🍅</div>
+          <div class="project-title">Pomodoro Timer</div>
+          <p class="project-desc">A productivity timer based on the Pomodoro technique. Work intervals, short breaks, and long breaks — fully customizable.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">What I Know</p>
+      <h2 class="section-title">My <span class="highlight-yellow">Skills</span></h2>
+      <div class="section-line" style="background: var(--yellow);"></div>
+      <div class="skills-grid">
+
+        <div class="skill-category">
+          <div class="skill-cat-title">Languages</div>
+          <div class="skill-item">
+            <span class="skill-name">HTML</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%;background:var(--pink);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">CSS</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%;background:var(--pink);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">JavaScript</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:65%;background:var(--pink);"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-title">Tools</div>
+          <div class="skill-item">
+            <span class="skill-name">Git & GitHub</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:70%;background:var(--cyan);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">VS Code</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%;background:var(--cyan);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Figma</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:50%;background:var(--cyan);"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <div class="skill-cat-title">Learning</div>
+          <div class="skill-item">
+            <span class="skill-name">React</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--yellow);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Tailwind CSS</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:55%;background:var(--yellow);"></div></div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Node.js</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:25%;background:var(--yellow);"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Contact <span class="highlight-purple" style="color:var(--purple);">Me</span></h2>
+      <div class="section-line" style="background:var(--purple);"></div>
+      <div class="contact-wrapper">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Project Idea" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; text-align:center;" onclick="handleSend()">
+          Send Message 🚀
+        </button>
+        <div class="contact-links">
+          <a href="https://github.com/yourusername" class="contact-link">
+            <span class="icon">🐙</span> GitHub
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" class="contact-link">
+            <span class="icon">💼</span> LinkedIn
+          </a>
+          <a href="mailto:you@email.com" class="contact-link">
+            <span class="icon">✉️</span> you@email.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed & built with ❤️ by <span>Alice</span> · 2026</p>
+  </footer>
+
+  <script>
+    function handleSend() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill in at least your name, email, and message!');
+        return;
+      }
+      alert(`Thanks ${name}! Your message has been sent. I'll get back to you soon! 🎉`);
+    }
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? '#F5F5F0' : '';
+      });
+    });
+  </script>
+</body>
+</html>
